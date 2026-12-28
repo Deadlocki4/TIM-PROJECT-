@@ -1,6 +1,13 @@
-enum Frequency { Weekly, Monthly, Yearly }
+using System;
 
-class Article
+public enum Frequency
+{
+    Weekly,
+    Monthly,
+    Yearly
+}
+
+public class Article
 {
     public Person Author { get; set; }
     public string Title { get; set; }
@@ -13,7 +20,17 @@ class Article
         Rating = r;
     }
 
-    public Article() : this(new Person(), "Статья", 0) { }
+    public Article()
+    {
+        Author = new Person();
+        Title = "Статья";
+        Rating = 0;
+    }
 
-    public override string ToString() => $"{Author} {Title} {Rating}";
+    public override string ToString()
+    {
+        return "Автор: " + Author +
+               ", Название: " + Title +
+               ", Рейтинг: " + Rating;
+    }
 }

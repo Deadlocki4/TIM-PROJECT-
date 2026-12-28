@@ -1,80 +1,134 @@
 using System;
-using System.Diagnostics;
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        Magazine magazine = new Magazine("Наука и жизнь", Frequency.Monthly, new DateTime(2024, 5, 1), 5000);
+        Magazine magazine = new Magazine();
+
         Console.WriteLine(magazine.ToShortString());
         Console.WriteLine();
 
+        Console.WriteLine("Weekly: " + magazine[Frequency.Weekly]);
+        Console.WriteLine("Monthly: " + magazine[Frequency.Monthly]);
+        Console.WriteLine("Yearly: " + magazine[Frequency.Yearly]);
 
-        Console.WriteLine(magazine[Frequency.Weekly]);
-        Console.WriteLine(magazine[Frequency.Monthly]);
-        Console.WriteLine(magazine[Frequency.Yearly]);
         Console.WriteLine();
 
-        magazine.Name = "Техника молодежи";
+        magazine.Name = "Наука и жизнь";
         magazine.Frequency = Frequency.Weekly;
         magazine.IssueDate = new DateTime(2024, 6, 15);
         magazine.Circulation = 7500;
+        magazine.Articles = new Article[0];
+
         Console.WriteLine(magazine.ToString());
         Console.WriteLine();
 
-        magazine.AddArticles(
-            new Article(new Person("Иван", "Петров"), "Новые технологии", 4.5),
-            new Article(new Person("Анна", "Сидорова"), "Космос сегодня", 5.0),
-            new Article(new Person("Олег", "Кузнецов"), "Искусственный интеллект", 4.8)
-        );
+        Person p1 = new Person("Иван", "Петров",
+            new DateTime(2000, 5, 12));
+
+        Person p2 = new Person("Анна", "Сидорова",
+            new DateTime(1999, 3, 10));
+
+        Person p3 = new Person("Олег", "Кузнецов",
+            new DateTime(2001, 7, 20));
+
+        Article a1 = new Article(p1, "Новые технологии", 4.5);
+        Article a2 = new Article(p2, "Космос сегодня", 5.0);
+        Article a3 = new Article(p3, "Искусственный интеллект", 4.8);
+
+        magazine.AddArticles(a1, a2, a3);
+
         Console.WriteLine(magazine.ToString());
         Console.WriteLine();
 
-        int n = 1000, m = 1000, total = n * m;
+        Console.WriteLine("Введите количество строк и столбцов");
+        Console.WriteLine("Разделители: пробел, запятая, точка с запятой");
 
-        Article[] oneDim = new Article[total];
-        Article[,] rect = new Article[n, m];
-        Article[][] jagged = new Article[n][];
-        for (int i = 0; i < n; i++)
-            jagged[i] = new Article[m];
+        string input = Console.ReadLine();
 
-        Article sample = new Article(new Person("Тест", "Тестов"), "Статья", 3.0);
+        char[] separators = { ' ', ',', ';' };
 
-        Stopwatch sw = Stopwatch.StartNew();
-        for (int i = 0; i < total; i++) oneDim[i] = sample;
-        sw.Stop();
-        Console.WriteLine("1D заполнение: " + sw.ElapsedMilliseconds + " мс");
+        string[] numbers = input.Split(separators,
+            StringSplitOptions.RemoveEmptyEntries);
 
-        sw.Restart();
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < m; j++) rect[i, j] = sample;
-        sw.Stop();
-        Console.WriteLine("2D прямоугольный заполнение: " + sw.ElapsedMilliseconds + " мс");
+        int nrow = int.Parse(numbers[0]);
+        int ncolumn = int.Parse(numbers[1]);
 
-        sw.Restart();
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < m; j++) jagged[i][j] = sample;
-        sw.Stop();
-        Console.WriteLine("2D ступенчатый заполнение: " + sw.ElapsedMilliseconds + " мс");
+        int total = nrow * ncolumn;
 
-        sw.Restart();
-        double sum = 0;
-        for (int i = 0; i < total; i++) sum += oneDim[i].Rating;
-        sw.Stop();
-        Console.WriteLine("1D чтение: " + sw.ElapsedMilliseconds + " мс");
+        Article[] arr1 = new Article[total];
+        Article[,] arr2 = new Article[nrow, ncolumn];
+        Article[][] arr3 = new Article[nrow][];
 
-        sw.Restart();
-        sum = 0;
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < m; j++) sum += rect[i, j].Rating;
-        sw.Stop();
-        Console.WriteLine("2D прямоугольный чтение: " + sw.ElapsedMilliseconds + " мс");
+        for (int i = 0; i < total; i++)
+        {
+            arr1[i] = new Article();
+        }
 
-        sw.Restart();
-        sum = 0;
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < m; j++) sum += jagged[i][j].Rating;
-        sw.Stop();
-        Console.WriteLine("2D ступенчатый чтение: " + sw.ElapsedMilliseconds + " мс");
+        for (int i = 0; i < nrow; i++)
+        {
+            for (int j = 0; j < ncolumn; j++)
+            {
+                arr2[i, j] = new Article();
+            }
+        }
+
+        for (int i = 0; i < nrow; i++)
+        {
+            arr3[i] = new Article[ncolumn];
+
+            for (int j = 0; j < ncolumn; j++)
+            {
+                arr3[i][j] = new Article();
+            }
+        }
+
+        int start;
+        int time1;
+        int time2;
+        int time3;
+
+        start = Environment.TickCount;
+
+        for (int i = 0; i < total; i++)
+        {
+            arr1[i].Rating = 5;
+        }
+
+        time1 = Environment.TickCount - start;
+
+        start = Environment.TickCount;
+
+        for (int i = 0; i < nrow; i++)
+        {
+            for (int j = 0; j < ncolumn; j++)
+            {
+                arr2[i, j].Rating = 5;
+            }
+        }
+
+        time2 = Environment.TickCount - start;
+
+        start = Environment.TickCount;
+
+        for (int i = 0; i < nrow; i++)
+        {
+            for (int j = 0; j < ncolumn; j++)
+            {
+                arr3[i][j].Rating = 5;
+            }
+        }
+
+        time3 = Environment.TickCount - start;
+
+        Console.WriteLine();
+        Console.WriteLine("Количество строк: " + nrow);
+        Console.WriteLine("Количество столбцов: " + ncolumn);
+        Console.WriteLine("Количество элементов: " + total);
+
+        Console.WriteLine("Одномерный массив: " + time1 + " мс");
+        Console.WriteLine("Прямоугольный массив: " + time2 + " мс");
+        Console.WriteLine("Ступенчатый массив: " + time3 + " мс");
     }
 }

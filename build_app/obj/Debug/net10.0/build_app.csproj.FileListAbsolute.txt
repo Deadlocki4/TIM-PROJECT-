@@ -1,0 +1,5 @@
+/workspaces/TIM-PROJECT-/build_app/obj/Debug/net10.0/build_app.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/TIM-PROJECT-/build_app/obj/Debug/net10.0/build_app.AssemblyInfoInputs.cache
+/workspaces/TIM-PROJECT-/build_app/obj/Debug/net10.0/build_app.AssemblyInfo.cs
+/workspaces/TIM-PROJECT-/build_app/obj/Debug/net10.0/build_app.csproj.CoreCompileInputs.cache
+/workspaces/TIM-PROJECT-/build_app/obj/Debug/net10.0/build_app.sourcelink.json
