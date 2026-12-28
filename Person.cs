@@ -14,7 +14,7 @@ using System;
 
         public Person()
         {
-            _name = "Иван";
+            _name = "Иванчик";
             _surname = "Иванов";
             _birthDate = new DateTime(2000, 1, 1);
         }
